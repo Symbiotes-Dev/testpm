@@ -1,0 +1,33 @@
+{
+ "requestedUrl": "https://www.aikyaawellness.com/",
+ "finalUrl": "https://www.aikyaawellness.com/",
+ "capturedAt": "2026-12-26T07:55:55.331908+00:00",
+ "viewportCaptures": [
+  {
+   "name": "desktop",
+   "width": 1440,
+   "height": 900,
+   "path": "screenshot-desktop.png"
+  },
+  {
+   "name": "mobile",
+   "width": 390,
+   "height": 844,
+   "path": "screenshot-mobile.png"
+  }
+ ],
+ "pagesSampled": [
+  "w-home-m",
+  "w-home",
+  "w-journal",
+  "w-preg",
+  "w-women"
+ ],
+ "stylesheets": [
+  "wellness.css",
+  "preg.css"
+ ],
+ "failures": [
+  "Extractor script could not resolve DNS behind the session proxy; evidence was gathered with curl and Playwright instead."
+ ]
+}

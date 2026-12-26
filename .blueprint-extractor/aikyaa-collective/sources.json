@@ -1,0 +1,33 @@
+{
+ "requestedUrl": "https://www.aikyaacollective.com/",
+ "finalUrl": "https://www.aikyaacollective.com/",
+ "capturedAt": "2026-12-26T07:55:55.331908+00:00",
+ "viewportCaptures": [
+  {
+   "name": "desktop",
+   "width": 1440,
+   "height": 900,
+   "path": "screenshot-desktop.png"
+  },
+  {
+   "name": "mobile",
+   "width": 390,
+   "height": 844,
+   "path": "screenshot-mobile.png"
+  }
+ ],
+ "pagesSampled": [
+  "c-contact",
+  "c-exp",
+  "c-home-m",
+  "c-home",
+  "c-story"
+ ],
+ "stylesheets": [
+  "collective.css"
+ ],
+ "failures": [
+  "Extractor script could not resolve DNS behind the session proxy; evidence was gathered with curl and Playwright instead.",
+  "CMS host tl2l3db9.apicdn.sanity.io was unreachable, so live experience cards and journal posts were not captured."
+ ]
+}
