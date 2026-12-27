@@ -30,22 +30,32 @@ sys="/Library/Application Support/com.apple.TCC/TCC.db"; usr="$HOME/Library/Appl
 sudo sqlite3 "$sys" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier) VALUES ('kTCCServiceAccessibility','com.outloud.app',0,2,4,1,'UNUSED');"
 sqlite3 "$usr" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier) VALUES ('kTCCServiceMicrophone','com.outloud.app',0,2,4,1,'UNUSED');"
 defaults write com.apple.HIToolbox AppleFnUsageType -int 0
-security add-generic-password -s com.outloud.app -a "ElevenLabs API key" -w fake-e -A
-security add-generic-password -s com.outloud.app -a "Gemini API key" -w fake-g -A
 
+key() { osascript -e "tell application \"System Events\" to $1"; }
 open "$app"; sleep 4
-osascript -e 'tell application "TextEdit" to activate' -e 'tell application "TextEdit" to make new document'
-sleep 3; printf ORIGINAL | pbcopy
+key 'keystroke "," using command down'; sleep 2
+printf fake-e | pbcopy; key 'keystroke "v" using command down'; sleep 0.5
+key 'key code 48'; sleep 0.5
+printf fake-g | pbcopy; key 'keystroke "v" using command down'; sleep 0.5
+shot settings-typed
+key 'key code 36'; sleep 1; shot settings
+security find-generic-password -s com.outloud.app -a "ElevenLabs API key" | grep acct
+security find-generic-password -s com.outloud.app -a "Gemini API key" | grep acct
+grep -rl fake-e "$HOME/Library/Preferences" "$HOME/Library/Application Support/Outloud"
+touch /tmp/e2e/doc.txt; open -e /tmp/e2e/doc.txt
+sleep 4; printf ORIGINAL | pbcopy
 dictate() { say "hello this is a test of the dictation app" & sleep 0.3; /tmp/e2e/fn down; sleep ${1:-2}; [ -n "$2" ] && shot $2; /tmp/e2e/fn up; sleep 3; }
 dictate 2 listening
 dictate 2
 /tmp/e2e/fn down; sleep 0.1; /tmp/e2e/fn up; sleep 1
-echo "TEXTEDIT: $(osascript -e 'tell application "TextEdit" to get text of document 1')"
+shot textedit
+key 'keystroke "s" using command down'; sleep 1
+echo "TEXTEDIT: $(cat /tmp/e2e/doc.txt)"
 echo "CLIPBOARD: $(pbpaste)"
 echo "HISTORY:"; cat "$HOME/Library/Application Support/Outloud/history.jsonl"
 echo "MOCK:"; cat /tmp/e2e/mock.log
 /usr/bin/log show --last 2m --predicate 'subsystem == "com.outloud.app"' --info | tail -5
 open "$app"; sleep 2; shot history
-osascript -e 'tell application "System Events" to keystroke "," using command down'; sleep 2; shot settings
+key 'keystroke "0" using command down'; sleep 2; shot history2
 pgrep -x Outloud; ls ~/Library/Logs/DiagnosticReports | grep -i outloud
 exit 0

@@ -23,7 +23,7 @@ This builds the app on your Mac, copies it to `/Applications` and opens it. The 
 - If transcription fails, the audio is kept in memory: menu bar icon → **Retry Failed Dictation**.
 - If cleanup fails or has no key, the raw text is pasted and the indicator says why.
 - API keys are in your login Keychain. History is an unencrypted file only your user account can read: `~/Library/Application Support/Outloud/history.jsonl`.
-- Without a signing certificate, macOS treats each rebuild as a new app: allow Accessibility again, and click **Always Allow** if asked about the Keychain. Signing into Xcode with an Apple ID and creating an "Apple Development" certificate avoids this; `build.sh` picks it up by itself.
+- Without a signing certificate, macOS treats each rebuild as a new app: allow Accessibility again, and enter your Mac password and click **Always Allow** if asked about the Keychain. Signing into Xcode with an Apple ID and creating an "Apple Development" certificate avoids this; `build.sh` picks it up by itself.
 
 ## Code
 

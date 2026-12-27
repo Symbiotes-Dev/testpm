@@ -74,7 +74,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             window.title = "Outloud \(title)"
             window.styleMask = resizable ? [.titled, .closable, .miniaturizable, .resizable] : [.titled, .closable]
             window.isReleasedWhenClosed = false
-            if resizable { window.setContentSize(NSSize(width: 560, height: 520)) }
+            // SwiftUI sizes the window only later, so set the size now or centering is off.
+            window.setContentSize(resizable ? NSSize(width: 560, height: 520) : window.contentView!.fittingSize)
             window.center()
             if resizable { window.setFrameAutosaveName("Outloud \(title)") }
             windows[title] = window

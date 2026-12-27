@@ -21,7 +21,7 @@ struct SettingsView: View {
                         Text(hasUnsavedKeys ? "Not saved yet" : "Stored in your Mac's Keychain").foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Button("Save Keys", action: save).disabled(!hasUnsavedKeys)
+                    Button("Save Keys", action: save).keyboardShortcut(.defaultAction).disabled(!hasUnsavedKeys)
                 }
                 .font(.callout)
             } header: {
