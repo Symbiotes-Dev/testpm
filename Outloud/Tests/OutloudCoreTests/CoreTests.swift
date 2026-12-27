@@ -102,6 +102,7 @@ final class CoreTests: XCTestCase {
     func testSpeechErrorsAreReported() async {
         for (status, body, expected) in [
             (401, #"{"detail":{"status":"invalid_api_key","message":"Invalid API key"}}"#, ServiceError.badKey(service: "ElevenLabs")),
+            (401, #"{"detail":{"status":"missing_permissions","message":"Needs speech_to_text"}}"#, .http(service: "ElevenLabs", status: 401, message: "Needs speech_to_text")),
             (400, #"{"detail":{"status":"x","message":"Too short"}}"#, .http(service: "ElevenLabs", status: 400, message: "Too short")),
             (422, #"{"detail":[{"msg":"field required"}]}"#, .http(service: "ElevenLabs", status: 422, message: "field required")),
         ] {

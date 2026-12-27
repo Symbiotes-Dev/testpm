@@ -40,7 +40,10 @@ public enum ElevenLabs {
 
     static func parse(_ data: Data, status: Int) throws -> String {
         guard (200..<300).contains(status) else {
-            if status == 401 { throw ServiceError.badKey(service: service) }
+            // 401 also covers keys that lack a permission, so only blame the key itself when told to.
+            if status == 401, String(decoding: data, as: UTF8.self).contains("invalid_api_key") {
+                throw ServiceError.badKey(service: service)
+            }
             throw ServiceError.http(service: service, status: status, message: errorMessage(data))
         }
         struct Response: Decodable { let text: String }
