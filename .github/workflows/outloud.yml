@@ -1,0 +1,31 @@
+name: Outloud
+on:
+  push:
+    paths: ["Outloud/**", ".github/workflows/outloud.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Outloud
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: ./build.sh
+      - name: Launch it and check it stays up
+        run: |
+          open build/Outloud.app
+          sleep 6
+          pgrep -x Outloud
+          screencapture -x build/screenshot.png || true
+      - name: Package
+        run: ditto -c -k --keepParent build/Outloud.app build/Outloud.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Outloud
+          path: |
+            Outloud/build/Outloud.zip
+            Outloud/build/screenshot.png
