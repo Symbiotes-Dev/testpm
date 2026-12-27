@@ -21,6 +21,7 @@ jobs:
           sleep 6
           pgrep -x Outloud
           screencapture -x build/screenshot.png || true
+      - run: bash e2e/run.sh
       - name: Package
         run: ditto -c -k --keepParent build/Outloud.app build/Outloud.zip
       - uses: actions/upload-artifact@v4

@@ -155,7 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         let menu = NSMenu()
         menu.items = [
             submenu("Outloud", [
-                NSMenuItem(title: "About Outloud", action: #selector(NSApplication.orderFrontStandardAboutPanel), keyEquivalent: ""),
+                NSMenuItem(title: "About Outloud", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: ""),
                 .separator(),
                 item("Settings…", #selector(showSettings), ","),
                 item("Clean up my speech", #selector(toggleCleanup)),
